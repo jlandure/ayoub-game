@@ -1,0 +1,47 @@
+<div class="game-container">
+  <!-- Game Header -->
+  <div class="game-header">
+    <h1 class="game-title">{{ title }}</h1>
+    <app-score-display 
+      [currentScore]="currentScore"
+      [highScore]="highScore"
+      [snakeLength]="snakeLength"
+      [gameTime]="gameTime">
+    </app-score-display>
+  </div>
+
+  <!-- Game Board Container -->
+  <div class="game-board-container">
+    <app-game-board #gameBoard>
+      <app-snake #snake></app-snake>
+      <app-food #food></app-food>
+    </app-game-board>
+  </div>
+
+  <!-- Game Controls -->
+  <div class="game-footer">
+    <app-game-controls
+      [gameState]="gameState"
+      [isPaused]="gameState === GameState.Paused"
+      [isGameOver]="gameState === GameState.GameOver"
+      (startGame)="onStartGame()"
+      (pauseGame)="onPauseGame()"
+      (resumeGame)="onResumeGame()"
+      (restartGame)="onRestartGame()"
+      (resetGame)="onNewGame()">
+    </app-game-controls>
+  </div>
+
+  <!-- Game Over Overlay -->
+  <app-game-over 
+    *ngIf="gameState === GameState.GameOver"
+    [finalScore]="finalScore"
+    [highScore]="highScore"
+    [snakeLength]="snakeLength"
+    [gameTime]="gameTime"
+    [isNewHighScore]="isNewHighScore"
+    (restartGame)="onRestartGame()"
+    (newGame)="onNewGame()"
+    (shareScore)="onShareScore()">
+  </app-game-over>
+</div>

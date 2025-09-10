@@ -1,0 +1,31 @@
+.game-board {
+  position: relative;
+  display: inline-block;
+  background-color: var(--game-bg-color);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+}
+
+.game-canvas {
+  display: block;
+  background-color: var(--game-bg-color);
+  image-rendering: pixelated; /* Crisp pixel rendering for retro feel */
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .game-board {
+    border-radius: calc(var(--border-radius) / 2);
+  }
+}
+
+@media (max-width: 480px) {
+  .game-canvas {
+    max-width: 100vw;
+    max-height: 60vh;
+    width: auto;
+    height: auto;
+  }
+}

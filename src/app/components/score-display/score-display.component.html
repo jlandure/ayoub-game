@@ -1,0 +1,50 @@
+<div class="score-container">
+  <!-- Main Score Display -->
+  <div class="score-main">
+    <div class="score-item primary">
+      <span class="score-label">Score</span>
+      <span class="score-value" [class.new-high-score]="isNewHighScore()">
+        {{ currentScore }}
+      </span>
+    </div>
+    
+    <div class="score-item">
+      <span class="score-label">High Score</span>
+      <span class="score-value high-score">{{ highScore }}</span>
+    </div>
+  </div>
+
+  <!-- Secondary Stats -->
+  <div class="stats-secondary">
+    <div class="stat-item">
+      <span class="stat-icon">🐍</span>
+      <span class="stat-value">{{ snakeLength }}</span>
+      <span class="stat-label">Length</span>
+    </div>
+    
+    <div class="stat-item">
+      <span class="stat-icon">🍎</span>
+      <span class="stat-value">{{ getFoodEaten() }}</span>
+      <span class="stat-label">Food</span>
+    </div>
+    
+    <div class="stat-item">
+      <span class="stat-icon">⏱️</span>
+      <span class="stat-value">{{ getFormattedTime() }}</span>
+      <span class="stat-label">Time</span>
+    </div>
+  </div>
+
+  <!-- Achievement Badge -->
+  <div class="achievement-section" *ngIf="getFoodEaten() > 0">
+    <div class="achievement-badge">
+      <span class="achievement-title">{{ getAchievementLevel() }}</span>
+      <span class="achievement-subtitle">{{ getPerformanceRating() }}</span>
+    </div>
+  </div>
+
+  <!-- New High Score Indicator -->
+  <div class="high-score-indicator" *ngIf="isNewHighScore()">
+    <span class="indicator-text">🎉 NEW HIGH SCORE! 🎉</span>
+  </div>
+</div>

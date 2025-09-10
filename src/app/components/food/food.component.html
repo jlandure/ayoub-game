@@ -1,0 +1,7 @@
+<!-- Food component is rendered directly on the canvas by the parent game board -->
+<!-- This component doesn't need a visual template as it draws directly on the canvas -->
+<div class="food-info" *ngIf="false">
+  <!-- Hidden debug info - can be enabled for development -->
+  <span *ngIf="foodPosition">Food at: ({{ foodPosition!.x }}, {{ foodPosition!.y }})</span>
+  <span *ngIf="!foodPosition">No food spawned</span>
+</div>

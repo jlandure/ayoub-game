@@ -1,0 +1,11 @@
+<div class="game-board">
+  <canvas 
+    #gameCanvas
+    class="game-canvas"
+    [attr.aria-label]="'Snake game board with ' + gridWidth + ' by ' + gridHeight + ' grid'"
+    role="img">
+  </canvas>
+  
+  <!-- Child components (snake, food) will be projected here -->
+  <ng-content></ng-content>
+</div>

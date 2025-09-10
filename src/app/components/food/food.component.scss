@@ -1,0 +1,28 @@
+:host {
+  display: contents; /* This component doesn't render its own container */
+}
+
+.food-info {
+  position: absolute;
+  top: 30px;
+  left: 10px;
+  background-color: rgba(239, 68, 68, 0.8); /* food color with transparency */
+  color: white;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: monospace;
+  z-index: 100;
+  
+  span {
+    display: block;
+    margin: 2px 0;
+  }
+}
+
+/* The food is rendered directly on the canvas using the colors from CSS variables:
+   --food-color: Main food color
+   --food-glow-color: Glow effect color around the food
+   
+   The food also includes an animated glow effect created with canvas gradients
+*/

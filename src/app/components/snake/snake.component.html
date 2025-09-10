@@ -1,0 +1,8 @@
+<!-- Snake component is rendered directly on the canvas by the parent game board -->
+<!-- This component doesn't need a visual template as it draws directly on the canvas -->
+<div class="snake-info" *ngIf="false">
+  <!-- Hidden debug info - can be enabled for development -->
+  <span>Snake Length: {{ getLength() }}</span>
+  <span>Direction: {{ snake.direction }}</span>
+  <span *ngIf="getHeadPosition() as head">Head: ({{ head.x }}, {{ head.y }})</span>
+</div>

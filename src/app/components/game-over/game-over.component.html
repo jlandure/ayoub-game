@@ -1,0 +1,134 @@
+<div class="game-over-overlay" [class.confetti]="shouldShowConfetti()">
+  <div class="game-over-container">
+    <!-- Header -->
+    <div class="game-over-header">
+      <h2 class="game-over-title">Game Over</h2>
+      <div class="game-rating" [style.color]="getPerformanceColor()">
+        {{ gameRating }}
+      </div>
+    </div>
+
+    <!-- Performance Circle -->
+    <div class="performance-section">
+      <div class="performance-circle">
+        <div class="performance-fill" 
+             [style.background]="'conic-gradient(' + getPerformanceColor() + ' ' + getPerformancePercentage() * 3.6 + 'deg, transparent 0deg)'">
+        </div>
+        <div class="performance-text">
+          <span class="performance-percentage">{{ getPerformancePercentage() }}%</span>
+          <span class="performance-label">Performance</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Final Statistics -->
+    <div class="final-stats">
+      <div class="stat-row primary">
+        <div class="stat-item">
+          <span class="stat-label">Final Score</span>
+          <span class="stat-value score" [class.new-high]="isNewHighScore">
+            {{ finalScore }}
+          </span>
+        </div>
+        <div class="stat-item" *ngIf="isNewHighScore">
+          <span class="stat-label">Previous Best</span>
+          <span class="stat-value">{{ highScore - finalScore }}</span>
+        </div>
+      </div>
+
+      <div class="stat-row secondary">
+        <div class="stat-item">
+          <span class="stat-icon">🐍</span>
+          <span class="stat-value">{{ snakeLength }}</span>
+          <span class="stat-label">Length</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon">🍎</span>
+          <span class="stat-value">{{ foodEaten }}</span>
+          <span class="stat-label">Food Eaten</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon">⏱️</span>
+          <span class="stat-value">{{ getFormattedTime() }}</span>
+          <span class="stat-label">Time</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon">⚡</span>
+          <span class="stat-value">{{ averageScorePerMinute }}</span>
+          <span class="stat-label">Score/Min</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Achievements -->
+    <div class="achievements-section" *ngIf="achievements.length > 0">
+      <h3 class="achievements-title">Achievements</h3>
+      <div class="achievements-grid">
+        <div 
+          *ngFor="let achievement of achievements" 
+          class="achievement-badge">
+          {{ achievement }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Encouragement Message -->
+    <div class="encouragement-section">
+      <p class="encouragement-message">{{ getEncouragementMessage() }}</p>
+    </div>
+
+    <!-- Improvement Tips -->
+    <div class="tips-section" *ngIf="getImprovementTips().length > 0">
+      <h4 class="tips-title">Tips for Next Time:</h4>
+      <div class="tips-list">
+        <div 
+          *ngFor="let tip of getImprovementTips()" 
+          class="tip-item">
+          {{ tip }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <button 
+        class="btn action-btn restart-btn"
+        (click)="onRestartGame()"
+        aria-label="Restart the game with same settings">
+        <span class="btn-icon">🔄</span>
+        <span class="btn-text">Play Again</span>
+      </button>
+
+      <button 
+        class="btn action-btn new-game-btn"
+        (click)="onNewGame()"
+        aria-label="Start a completely new game">
+        <span class="btn-icon">🏠</span>
+        <span class="btn-text">New Game</span>
+      </button>
+
+      <button 
+        class="btn action-btn share-btn"
+        (click)="onShareScore()"
+        aria-label="Share your score">
+        <span class="btn-icon">📤</span>
+        <span class="btn-text">Share</span>
+      </button>
+    </div>
+
+    <!-- High Score Celebration -->
+    <div class="high-score-celebration" *ngIf="isNewHighScore">
+      <div class="celebration-text">
+        🎉 NEW HIGH SCORE! 🎉
+      </div>
+      <div class="celebration-subtext">
+        You beat your previous best by {{ finalScore - (highScore - finalScore) }} points!
+      </div>
+    </div>
+  </div>
+
+  <!-- Confetti Animation -->
+  <div class="confetti-container" *ngIf="shouldShowConfetti()">
+    <div class="confetti" *ngFor="let i of [1,2,3,4,5,6,7,8,9,10]"></div>
+  </div>
+</div>

@@ -1,0 +1,81 @@
+<div class="game-controls-container">
+  <!-- Game State Indicator -->
+  <div class="game-state-indicator">
+    <span class="state-text" [ngClass]="'state-' + gameState.toLowerCase()">
+      {{ getGameStateText() }}
+    </span>
+  </div>
+
+  <!-- Control Buttons -->
+  <div class="control-buttons">
+    <!-- Start Button -->
+    <button 
+      *ngIf="gameState === GameState.NotStarted"
+      [class]="getButtonClass('start')"
+      [disabled]="isStartDisabled"
+      (click)="onStartGame()"
+      aria-label="Start new game">
+      <span class="btn-icon">🎮</span>
+      <span class="btn-text">Start Game</span>
+    </button>
+
+    <!-- Pause/Resume Button -->
+    <button 
+      *ngIf="gameState === GameState.Playing || gameState === GameState.Paused"
+      [class]="getButtonClass('pause')"
+      [disabled]="isPauseDisabled"
+      (click)="onTogglePause()"
+      [attr.aria-label]="getPauseButtonText() + ' game'">
+      <span class="btn-icon">{{ getPauseButtonIcon() }}</span>
+      <span class="btn-text">{{ getPauseButtonText() }}</span>
+    </button>
+
+    <!-- Restart Button -->
+    <button 
+      *ngIf="gameState !== GameState.NotStarted"
+      [class]="getButtonClass('restart')"
+      [disabled]="isRestartDisabled"
+      (click)="onRestartGame()"
+      aria-label="Restart current game">
+      <span class="btn-icon">🔄</span>
+      <span class="btn-text">Restart</span>
+    </button>
+
+    <!-- Reset Button (for complete reset) -->
+    <button 
+      *ngIf="gameState === GameState.GameOver"
+      [class]="getButtonClass('reset')"
+      (click)="onResetGame()"
+      aria-label="Reset to initial state">
+      <span class="btn-icon">🏠</span>
+      <span class="btn-text">New Game</span>
+    </button>
+  </div>
+
+  <!-- Game Instructions -->
+  <div class="game-instructions" *ngIf="showInstructions()">
+    <div class="instructions-title">How to Play:</div>
+    <div class="instructions-list">
+      <div 
+        *ngFor="let instruction of getInstructions()" 
+        class="instruction-item">
+        {{ instruction }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Tips (shown during gameplay) -->
+  <div class="quick-tips" *ngIf="gameState === GameState.Playing || gameState === GameState.Paused">
+    <div class="tips-container">
+      <span class="tip-item">
+        <kbd>Space</kbd> Pause
+      </span>
+      <span class="tip-item">
+        <kbd>Enter</kbd> Restart
+      </span>
+      <span class="tip-item">
+        <kbd>←↑↓→</kbd> Move
+      </span>
+    </div>
+  </div>
+</div>
